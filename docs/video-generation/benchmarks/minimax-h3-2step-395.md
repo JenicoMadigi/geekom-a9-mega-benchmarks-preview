@@ -35,7 +35,7 @@ Generation time below is end-to-end wall-clock for the diffusion + decode pass o
 | 768×1024 | 15.083 s | 362 | 465.89 | 1.287 |
 | 768×1024 | 20.042 s | 481 | 796.89 | 1.657 |
 
-![A9 Mega 395 H3 generation time by resolution and clip duration](../images/h3-395-generation-time.svg)
+![A9 Mega 395 H3 generation time by resolution and clip duration](../../images/h3-395-generation-time.svg)
 
 At 640×480 the per-frame cost stays in a narrow 0.357–0.408 s band from 5 s to 20 s, so total time scales nearly linearly with clip length. At 768×1024 the per-frame cost rises from 1.076 s to 1.657 s as the clip grows, so longer clips carry a per-frame penalty.
 
@@ -60,13 +60,13 @@ The comparison uses the same device, main model, and frame count; only the sampl
 | 15 s | 4-step conventional | 864×480 | 362 | 1,176.84 | 3.251 | — |
 | 15 s | 2-step DWD | 640×480 | 362 | 136.15 | 0.376 | **8.64× faster** |
 
-![2-step DWD versus 4-step conventional generation time](../images/h3-2step-vs-4step.svg)
+![2-step DWD versus 4-step conventional generation time](../../images/h3-2step-vs-4step.svg)
 
 The ratio grows with clip length because the 4-step per-frame cost climbs from 1.830 s to 3.251 s, while the 2-step DWD per-frame cost stays flat (0.400 s to 0.376 s). These figures compare complete recorded pipelines; they do not isolate a single component's contribution.
 
 ## 4. Why 2-step DWD is faster
 
-![Conventional pipeline versus 2-step DWD pipeline](../images/pipeline-2step-dwd.svg)
+![Conventional pipeline versus 2-step DWD pipeline](../../images/pipeline-2step-dwd.svg)
 
 1. **Sampling compressed to two steps.** The piFlow adapter patches the main model so the denoising schedule runs two steps instead of the conventional multi-step schedule.
 2. **DWD head decodes RGB pixels at the last step.** The video VAE decode pass is skipped; the DWD head emits RGB frames directly, which removes a full-frame decode pass and a round-trip through latent space.
@@ -89,7 +89,7 @@ The table below records MiniMax H3 generation minutes from the comparison test s
 | 1080P 10 s | 37.0 | — | — | 59.2 | ~77 GB, offload unavailable |
 | 1080P 15 s | 67.9 | — | — | 114.0 | ~78 GB, offload unavailable |
 
-![1080p 15 s capability comparison across devices](../images/cross-device-1080p-h3.svg)
+![1080p 15 s capability comparison across devices](../../images/cross-device-1080p-h3.svg)
 
 Read this table as a **capability boundary**, not a speed ranking. On short 480P clips the desktop GPUs finish faster; the boundary appears at 720P 15 s and 1080P, where the working set exceeds 24–32 GB VRAM and offload is not available. Only the T5000 (128 GB) and the A9 Mega 395 (128 GB unified) completed the 1080P tiers in this sheet. The 395 row here uses the conventional pipeline; the Section 2 2-step DWD numbers are a different, faster configuration on the same device and must not be divided against this table's 395 row to claim a cross-device ratio.
 
@@ -102,7 +102,7 @@ Read this table as a **capability boundary**, not a speed ranking. On short 480P
 | RTX 5090 desktop | 575 W | 32 GB | Cannot complete | Fastest short clips; GPU USD 1,999; complete system ¥6–7.5万 |
 | A9 Mega 395 | 45–120 W | 128 GB unified | Completed, 114 min | Self-assembled in this test; overseas system reference USD 1,999–3,800; domestic ¥15,000+ |
 
-![Unified memory versus discrete VRAM architecture](../images/unified-memory-architecture.svg)
+![Unified memory versus discrete VRAM architecture](../../images/unified-memory-architecture.svg)
 
 ## 6. Scope and data limits
 
