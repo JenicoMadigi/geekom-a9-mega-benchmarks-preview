@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Conventional pipeline versus 2-step DWD pipeline</title>
+  <desc id="desc">Conventional: multi-step denoise then video VAE decode. 2-step DWD: two denoise steps, DWD head emits RGB directly; video VAE decode skipped; audio keeps the audio VAE.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #14253d; }
+    .title { font-size: 27px; font-weight: 700; }
+    .subtitle { font-size: 16px; fill: #4c627d; }
+    .axis-title { font-size: 17px; font-weight: 600; }
+    .tick { font-size: 15px; fill: #52647c; }
+    .value { font-size: 17px; font-weight: 700; fill: #123e74; }
+    .small { font-size: 14px; fill: #52647c; }
+  </style>
+  <rect width="960" height="560" fill="#fff"/>
+  <text class="title" x="80" y="190" font-size="20">4-step conventional</text>
+  <rect x="110" y="210" width="180" height="64" rx="8" fill="#fff" stroke="#72849a" stroke-width="1.5"/>
+  <text class="tick" x="200" y="247" text-anchor="middle">Multi-step denoise</text>
+  <rect x="330" y="210" width="180" height="64" rx="8" fill="#f1f3f5" stroke="#9aa8b8" stroke-width="1.5"/>
+  <text class="tick" x="420" y="247" text-anchor="middle">Video VAE decode</text>
+  <rect x="620" y="210" width="180" height="64" rx="8" fill="#fff" stroke="#72849a" stroke-width="1.5"/>
+  <text class="tick" x="710" y="247" text-anchor="middle">MP4 output</text>
+  <path d="M290 242H328" stroke="#72849a" stroke-width="2"/><path d="M510 242H618" stroke="#72849a" stroke-width="2"/>
+  <text class="small" x="470" y="300" text-anchor="middle">5 s: 226.91 s · 15 s: 1,176.84 s (recorded)</text>
+  <text class="title" x="80" y="380" font-size="20">2-step DWD</text>
+  <rect x="110" y="400" width="180" height="64" rx="8" fill="#e8f0f8" stroke="#1b68af" stroke-width="1.5"/>
+  <text class="tick" x="200" y="437" text-anchor="middle">2-step denoise</text>
+  <rect x="330" y="400" width="180" height="64" rx="8" fill="#e8f0f8" stroke="#1b68af" stroke-width="1.5"/>
+  <text class="tick" x="420" y="437" text-anchor="middle">DWD head: direct RGB</text>
+  <rect x="620" y="400" width="180" height="64" rx="8" fill="#e8f0f8" stroke="#1b68af" stroke-width="1.5"/>
+  <text class="tick" x="710" y="437" text-anchor="middle">MP4 output</text>
+  <path d="M290 432H328" stroke="#1b68af" stroke-width="2"/><path d="M510 432H618" stroke="#1b68af" stroke-width="2"/>
+  <rect x="330" y="492" width="180" height="44" rx="8" fill="#f1f3f5" stroke="#9aa8b8" stroke-dasharray="6 4"/>
+  <path d="M336 498L504 528" stroke="#b05555" stroke-width="2"/>
+  <text class="small" x="420" y="519" text-anchor="middle">Video VAE decode — skipped</text>
+  <text class="small" x="470" y="552" text-anchor="middle">5 s: 49.59 s · 15 s: 136.15 s (measured) · audio keeps audio VAE</text>
+</svg>

@@ -1,0 +1,38 @@
+# Local secrets and environment files
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+
+# Logs and test artifacts may contain sensitive information
+*.log
+logs/
+test-output/
+
+# Large model files should not be committed
+*.gguf
+*.safetensors
+*.bin
+models/
+bin/ubuntu/*/
+
+# Internal test data — not for publication
+*.xlsx
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+tmp/
+output/
+*.pptx
+*.pdf
+*.xlsx
+

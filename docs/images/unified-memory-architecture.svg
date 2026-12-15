@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Unified memory versus discrete VRAM</title>
+  <desc id="desc">Discrete GPUs keep a small fixed VRAM pool behind PCIe; the A9 Mega shares one 128 GB pool between CPU and GPU, so the H3 working set stays resident.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #14253d; }
+    .title { font-size: 27px; font-weight: 700; }
+    .subtitle { font-size: 16px; fill: #4c627d; }
+    .axis-title { font-size: 17px; font-weight: 600; }
+    .tick { font-size: 15px; fill: #52647c; }
+    .value { font-size: 17px; font-weight: 700; fill: #123e74; }
+    .small { font-size: 14px; fill: #52647c; }
+  </style>
+  <rect width="960" height="560" fill="#fff"/>
+  <rect x="60" y="150" width="340" height="300" rx="12" fill="#f7fafe" stroke="#d8e1eb"/>
+  <text class="title" x="90" y="190" font-size="19">Discrete GPU: 24/32 GB cap</text>
+  <rect x="90" y="220" width="110" height="60" rx="8" fill="#fff" stroke="#72849a"/><text class="tick" x="145" y="255" text-anchor="middle">CPU RAM</text>
+  <rect x="290" y="220" width="100" height="60" rx="8" fill="#fff" stroke="#72849a"/><text class="tick" x="340" y="248" text-anchor="middle">VRAM</text><text class="small" x="340" y="268" text-anchor="middle">24/32 GB</text>
+  <path d="M200 250H288" stroke="#72849a" stroke-width="2" marker-end="url(#arr)"/>
+  <text class="small" x="244" y="238" text-anchor="middle">PCIe copy</text>
+  <rect x="90" y="330" width="290" height="70" rx="8" fill="#fff" stroke="#e0a3a3"/>
+  <text class="small" x="235" y="358" text-anchor="middle">H3 working set (~75-78 GB at 1080P)</text>
+  <text class="small" x="235" y="382" text-anchor="middle" fill="#b05555">Does not fit; offload unavailable</text>
+  <rect x="480" y="150" width="420" height="300" rx="12" fill="#f7fafe" stroke="#d8e1eb"/>
+  <text class="title" x="510" y="190" font-size="19">A9 Mega 395 unified memory</text>
+  <rect x="510" y="220" width="360" height="80" rx="8" fill="#e8f0f8" stroke="#1b68af"/>
+  <text class="value" x="690" y="265" text-anchor="middle">128 GB LPDDR5X unified pool</text>
+  <text class="small" x="690" y="332" text-anchor="middle">CPU and GPU share one address space; no PCIe copy</text>
+  <rect x="510" y="360" width="160" height="50" rx="8" fill="#fff" stroke="#72849a"/><text class="tick" x="590" y="390" text-anchor="middle">CPU</text>
+  <rect x="720" y="360" width="160" height="50" rx="8" fill="#fff" stroke="#72849a"/><text class="tick" x="800" y="390" text-anchor="middle">Radeon 8060S GPU</text>
+  <text class="small" x="690" y="430" text-anchor="middle">H3 working set resident; 1080P completes</text>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6z" fill="#72849a"/></marker></defs>
+</svg>

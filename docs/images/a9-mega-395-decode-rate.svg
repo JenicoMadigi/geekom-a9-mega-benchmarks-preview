@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title description">
+  <title id="title">A9 Mega 395 decode rate by input context length</title>
+  <desc id="description">Single-device Qwen3.8-Flash-Next UD-Q4_K_XL with Strata memory-resident experts and MTP N=4. Decode rates in tokens per second: 37.7 at 128 input tokens, 42.4 at 4K, 38.3 at 8K, 35.8 at 16K, 35.1 at 32K, 31.9 at 64K, and 33.2 at 128K.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; fill: #14253d; }
+    .title { font-size: 27px; font-weight: 700; }
+    .subtitle { font-size: 16px; fill: #4c627d; }
+    .axis-title { font-size: 17px; font-weight: 600; }
+    .tick { font-size: 15px; fill: #52647c; }
+    .value { font-size: 17px; font-weight: 700; fill: #123e74; }
+  </style>
+  <rect width="960" height="560" fill="#fff"/>
+  <text class="title" x="72" y="48">A9 Mega 395: decode rate across context lengths</text>
+  <text class="subtitle" x="72" y="78">Qwen3.8-Flash-Next UD-Q4_K_XL · Strata resident · MTP N=4</text>
+  <rect x="112" y="142" width="756" height="318" rx="10" fill="#f7fafe"/>
+  <path d="M112 164H868 M112 223.2H868 M112 282.4H868 M112 341.6H868 M112 400.8H868 M112 460H868" fill="none" stroke="#d8e1eb" stroke-width="1"/>
+  <path d="M112 164V460H868" fill="none" stroke="#72849a" stroke-width="1.5"/>
+  <text class="tick" x="95" y="169" text-anchor="end">50</text>
+  <text class="tick" x="95" y="228.2" text-anchor="end">40</text>
+  <text class="tick" x="95" y="287.4" text-anchor="end">30</text>
+  <text class="tick" x="95" y="346.6" text-anchor="end">20</text>
+  <text class="tick" x="95" y="405.8" text-anchor="end">10</text>
+  <text class="tick" x="95" y="465" text-anchor="end">0</text>
+  <text class="axis-title" transform="translate(36 312) rotate(-90)" text-anchor="middle">Decode rate (tokens/s)</text>
+  <path d="M168 236.8 L278 209.0 L388 233.3 L498 248.1 L608 252.2 L718 271.2 L828 263.5" fill="none" stroke="#1b68af" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#1b68af" stroke-width="3">
+    <circle cx="168" cy="236.8" r="7"/>
+    <circle cx="278" cy="209.0" r="7"/>
+    <circle cx="388" cy="233.3" r="7"/>
+    <circle cx="498" cy="248.1" r="7"/>
+    <circle cx="608" cy="252.2" r="7"/>
+    <circle cx="718" cy="271.2" r="7"/>
+    <circle cx="828" cy="263.5" r="7"/>
+  </g>
+  <text class="value" x="168" y="216" text-anchor="middle">37.7</text>
+  <text class="value" x="278" y="188" text-anchor="middle">42.4</text>
+  <text class="value" x="388" y="212" text-anchor="middle">38.3</text>
+  <text class="value" x="498" y="227" text-anchor="middle">35.8</text>
+  <text class="value" x="608" y="231" text-anchor="middle">35.1</text>
+  <text class="value" x="718" y="250" text-anchor="middle">31.9</text>
+  <text class="value" x="828" y="242" text-anchor="middle">33.2</text>
+  <g class="tick" text-anchor="middle">
+    <text x="168" y="489">128</text>
+    <text x="278" y="489">4K</text>
+    <text x="388" y="489">8K</text>
+    <text x="498" y="489">16K</text>
+    <text x="608" y="489">32K</text>
+    <text x="718" y="489">64K</text>
+    <text x="828" y="489">128K</text>
+  </g>
+  <text class="axis-title" x="490" y="530" text-anchor="middle">Input context length (tokens; measured settings)</text>
+</svg>
