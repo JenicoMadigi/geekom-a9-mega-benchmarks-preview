@@ -253,7 +253,6 @@ Pick the higher-spec **A9 Mega 395** (128 GB) for the faster recorded Qwen3.8-Fl
 The LLM sections above are unchanged. A separate, additive module records text-to-video measurements on the A9 Mega 395 with ComfyUI, piFlow v1.4.2, and MiniMax H3 under a 2-step DWD adapter:
 
 - 640x480 / 15 s / 362 frames completes in **136.15 s** (0.376 s/frame); the 2-step DWD run is **4.58x** (5 s) and **8.64x** (15 s) faster than the recorded 4-step conventional run in the controlled comparison.
-- Cross-device capability: at 1080P 15 s, only the 128 GB-memory devices (Jetson T5000, A9 Mega 395) complete the job; 24 GB / 32 GB discrete GPUs cannot.
 
 See the [video-generation module index](./docs/video-generation/README.md) for the benchmark report, controlled before/after comparison, and deployment guide. These records are a separate workload from the LLM archives under `docs/A9-Mega-395/` and `docs/A9-Mega-388/`; they do not modify them.
 

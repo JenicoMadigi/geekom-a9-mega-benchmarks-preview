@@ -73,46 +73,14 @@ The ratio grows with clip length because the 4-step per-frame cost climbs from 1
 3. **Audio keeps the audio VAE.** Sound still goes through `minimax_h3_audio_vae_fp32`; only the video VAE decode is bypassed.
 4. **AMD route adaptations required for stability** (see the deployment guide): text encoder NVFP4 → int8_convrot; SolAttn → built-in BlockSparseAttention; both adapter slots filled with the 2-step variant; main model and adapter revisions must match.
 
-## 5. Cross-device capability: where memory sets the boundary
-
-The table below records MiniMax H3 generation minutes from the comparison test sheet under the **conventional pipeline**, alongside recorded memory footprints. Blank cells mean the device could not complete the job in that sheet.
-
-| Tier | Jetson T5000 | RTX 4090 (24 GB) | RTX 5090 (32 GB) | A9 Mega 395 (128 GB) | Memory note |
-| --- | ---: | ---: | ---: | ---: | --- |
-| 480P 5 s | 2.3 | 1.7 | 1.3 | 3.5 | ~20 GB, no offload |
-| 480P 10 s | 4.9 | 3.3 | 2.5 | 7.5 | ~20 GB, no offload |
-| 480P 15 s | 7.8 | 5.3 | 3.1 | 12.3 | ~20 GB, no offload |
-| 720P 5 s | 5.4 | 4.0 | 3.0 | 8.6 | ~24 GB, no offload |
-| 720P 10 s | 12.5 | 8.5 | 6.5 | 19.5 | ~44 GB, offload |
-| 720P 15 s | 21.5 | — | 8.6 | 33.3 | ~75 GB; 4090 cannot complete |
-| 1080P 5 s | 14.4 | — | — | 22.7 | ~75 GB, offload unavailable |
-| 1080P 10 s | 37.0 | — | — | 59.2 | ~77 GB, offload unavailable |
-| 1080P 15 s | 67.9 | — | — | 114.0 | ~78 GB, offload unavailable |
-
-![1080p 15 s capability comparison across devices](../../images/cross-device-1080p-h3.svg)
-
-Read this table as a **capability boundary**, not a speed ranking. On short 480P clips the desktop GPUs finish faster; the boundary appears at 720P 15 s and 1080P, where the working set exceeds 24–32 GB VRAM and offload is not available. Only the T5000 (128 GB) and the A9 Mega 395 (128 GB unified) completed the 1080P tiers in this sheet. The 395 row here uses the conventional pipeline; the Section 2 2-step DWD numbers are a different, faster configuration on the same device and must not be divided against this table's 395 row to claim a cross-device ratio.
-
-### 5.1 Power and positioning
-
-| Device | Typical power | Memory | 1080P 15 s | Positioning note |
-| --- | --- | --- | --- | --- |
-| Jetson T5000 | 40–130 W, quiet | 128 GB unified | Completed, 67.9 min | Industrial edge; module USD 4,499; complete system ~¥40,800 |
-| RTX 4090 desktop | 450 W | 24 GB | Cannot complete | Fast short clips; GPU USD 1,599; complete system ¥3–4万 |
-| RTX 5090 desktop | 575 W | 32 GB | Cannot complete | Fastest short clips; GPU USD 1,999; complete system ¥6–7.5万 |
-| A9 Mega 395 | 45–120 W | 128 GB unified | Completed, 114 min | Self-assembled in this test; overseas system reference USD 1,999–3,800; domestic ¥15,000+ |
-
-![Unified memory versus discrete VRAM architecture](../../images/unified-memory-architecture.svg)
-
-## 6. Scope and data limits
+## 5. Scope and data limits
 
 - Each tier has one recorded measurement except the repeated 1312×736 samples. Repeated-run variability, ambient temperature, and power-profile settings were not recorded.
 - Output quality (fidelity, motion consistency, audio sync) was not evaluated here; speed does not establish quality equivalence.
-- The cross-device table comes from the conventional-pipeline comparison sheet; desktop GPU figures are approximate per that sheet, and prices are 2026-10 market references, not quotes.
 - The 2-step DWD section measures ComfyUI + piFlow v1.4.2 on the 395 only; results on the 388 or other ROCm devices are not recorded here.
 - Sample output clips are retained with the test archive; attach them alongside this report before publication when available.
 
-## 7. Related pages
+## 6. Related pages
 
 - [Deployment guide: ROCm → Python → ComfyUI → models → service](./deployment-guide.md)
 - [Video-generation module index](./README.md)
