@@ -137,5 +137,5 @@ Verification checklist: `system_stats` reports the GPU; `/view` returns 200; the
 ## Related pages
 
 - [H3 2-step DWD benchmark report](./minimax-h3-2step-395.md)
-- [Video-generation module index](./README.md)
-- [Setup and download scripts](../../scripts/README.md) — LLM-oriented scripts; the video stack above is installed independently
+- [Video-generation module index](../README.md)
+- [Setup and download scripts](../../../scripts/README.md) — LLM-oriented scripts; the video stack above is installed independently

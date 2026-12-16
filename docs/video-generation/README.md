@@ -1,6 +1,6 @@
 # Video generation benchmarks
 
-Measured text-to-video records for the GEEKOM A9 Mega, published as a separate workload alongside the LLM benchmarks in this repository. This folder adds material; it does not alter the LLM device archives under `docs/A9-Mega-395/` and `docs/A9-Mega-388/`.
+Measured text-to-video records for the GEEKOM A9 Mega, published as a separate workload alongside the LLM benchmarks in this repository. The LLM device archives under `docs/A9-Mega-395/` and `docs/A9-Mega-388/` are separate from this module.
 
 ## Reports
 

@@ -11,10 +11,13 @@ Start with the [root README](../README.md) for model recommendations and headlin
 
 The 133 measurements include different quantizations, engines, deployments, and acceleration settings. They are not repeated samples of one identical test.
 
+## Video generation
+
+- [Video-generation module](./video-generation/README.md) — MiniMax H3 2-step DWD text-to-video measurements on the A9 Mega 395; a separate workload from the LLM benchmarks
+
 ## How to read the results
 
 - [Methodology and metric definitions](./methodology.md)
-- [Video-generation module](./video-generation/README.md) — MiniMax H3 2-step DWD measurements on the 395, a separate workload from the LLM archives
 - [Strata](./engines/strata.md) — memory-resident and SSD-backed Qwen3.8-Flash-Next
 - [llama.cpp](./engines/llama-cpp.md) — single-device and RPC deployments, including the q38rocm fork
 - [DwarfStar / ds4](./engines/dwarfstar.md) — two-node DeepSeek pipeline

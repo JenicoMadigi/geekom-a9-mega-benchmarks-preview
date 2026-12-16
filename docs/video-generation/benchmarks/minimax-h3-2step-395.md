@@ -1,6 +1,6 @@
 # MiniMax H3 with 2-step DWD on the A9 Mega 395: measured video generation
 
-This report records text-to-video measurements on the **GEEKOM A9 Mega 395 (128 GB unified memory)** using ComfyUI, the ComfyUI-piFlow plugin, and the MiniMax H3 `FL2VA` model set with a **2-step DWD adapter**. It is a separate workload from the LLM benchmarks in this repository: LLM reports live under `docs/A9-Mega-395/` and `docs/A9-Mega-388/`, and this page does not modify them.
+This report records text-to-video measurements on the **GEEKOM A9 Mega 395 (128 GB unified memory)** using ComfyUI, the ComfyUI-piFlow plugin, and the MiniMax H3 `FL2VA` model set with a **2-step DWD adapter**. It is a separate workload from the LLM benchmarks in this repository: LLM reports live under `docs/A9-Mega-395/` and `docs/A9-Mega-388/`.
 
 **Headline result.** On the same device and model set, the 2-step DWD pipeline finishes a 5 s / 124-frame clip in **49.59 s** (**4.58×** the recorded 4-step run) and a 15 s / 362-frame clip in **136.15 s** (**8.64×** the recorded 4-step run), under the controlled comparison in [Section 3](#3-controlled-beforeafter-4-step-versus-2-step-dwd).
 
@@ -83,6 +83,6 @@ The ratio grows with clip length because the 4-step per-frame cost climbs from 1
 ## 6. Related pages
 
 - [Deployment guide: ROCm → Python → ComfyUI → models → service](./deployment-guide.md)
-- [Video-generation module index](./README.md)
-- [LLM benchmarks on this device](../A9-Mega-395/README.md) — unchanged by this module
-- [Methodology](../methodology.md) — comparison rules shared with the LLM reports
+- [Video-generation module index](../README.md)
+- [LLM benchmarks on this device](../../A9-Mega-395/README.md)
+- [Methodology](../../methodology.md) — comparison rules shared with the LLM reports
